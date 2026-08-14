@@ -40,13 +40,23 @@ object SkyPalette {
         SundialPeriod.SABAH to Color(0xFF8A9CBE),
     )
 
-    /** Warm gold used for daylight arcs and highlights. */
+    /** Warm gold for daylight figures, and the deeper gold it takes on a bright ground. */
     val daylightArc = Color(0xFFE8A33D)
-    val daylightArcSoft = Color(0xFFF6D9A0)
+    private val daylightArcDeep = Color(0xFF8A5A12)
 
-    /** Cool indigo used for night arcs. */
+    /** Cool indigo for night figures, and its deeper counterpart. */
     val nightArc = Color(0xFF4E63A8)
-    val nightArcSoft = Color(0xFF2B3564)
+    private val nightArcDeep = Color(0xFF33477E)
+
+    /**
+     * The gold and indigo that read well against a night sky wash out against a noon one,
+     * so each has a deeper twin for bright grounds.
+     */
+    fun daylightAccentOn(background: Color): Color =
+        if (background.isBright) daylightArcDeep else daylightArc
+
+    fun nightAccentOn(background: Color): Color =
+        if (background.isBright) nightArcDeep else nightArc
 
     val workAccent = Color(0xFF2E9E8F)
     val studyAccent = Color(0xFF7C6BD6)

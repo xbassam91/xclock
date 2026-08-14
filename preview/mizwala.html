@@ -7,6 +7,8 @@
     --ink: #f2f5ff;
     --ink-muted: rgba(242, 245, 255, 0.62);
     --ink-faint: rgba(242, 245, 255, 0.12);
+    --accent-day: #e8a33d;
+    --accent-night: #8fa6e8;
     --work: #2e9e8f;
     --study: #7c6bd6;
     --sleep: #4a6fa8;
@@ -77,8 +79,8 @@
   .cell { text-align: center; }
   .cell .k { font-size: .66rem; color: var(--ink-muted); display: block; }
   .cell .v { font-size: .92rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .cell .v.day { color: #e8a33d; }
-  .cell .v.night { color: #8fa6e8; }
+  .cell .v.day { color: var(--accent-day); }
+  .cell .v.night { color: var(--accent-night); }
 
   .strip { display: flex; height: 42px; border-radius: 10px; overflow: hidden; margin-top: 22px; direction: ltr; }
   .strip i { display: block; height: 100%; position: relative; }
@@ -570,6 +572,9 @@ function render() {
   root.setProperty("--ink", bright ? "#2a1d0e" : "#f2f5ff");
   root.setProperty("--ink-muted", bright ? "rgba(42,29,14,.62)" : "rgba(242,245,255,.62)");
   root.setProperty("--ink-faint", bright ? "rgba(42,29,14,.12)" : "rgba(242,245,255,.12)");
+  // The gold and indigo that read well against a night sky wash out on a noon one.
+  root.setProperty("--accent-day", bright ? "#8a5a12" : "#e8a33d");
+  root.setProperty("--accent-night", bright ? "#33477e" : "#8fa6e8");
   document.documentElement.style.colorScheme = bright ? "light" : "dark";
 
   // --- the dial ------------------------------------------------------------------

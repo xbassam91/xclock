@@ -105,7 +105,7 @@ fun ClockScreen(
 
             Spacer(Modifier.height(6.dp))
 
-            SeasonalHourSummary(state = state, ink = ink, mutedInk = mutedInk)
+            SeasonalHourSummary(state = state, ink = ink, mutedInk = mutedInk, ground = horizon)
 
             Spacer(Modifier.height(18.dp))
 
@@ -210,7 +210,7 @@ private fun DialCentre(state: ClockUiState, ink: Color, mutedInk: Color) {
 
 /** Sunrise, sunset, and the two numbers that make this clock different from a normal one. */
 @Composable
-private fun SeasonalHourSummary(state: ClockUiState, ink: Color, mutedInk: Color) {
+private fun SeasonalHourSummary(state: ClockUiState, ink: Color, mutedInk: Color, ground: Color) {
     val cycle = state.now.cycle
     val zone = state.settings.location.timeZoneId
     val locale = localeFor(state.settings.language)
@@ -230,14 +230,14 @@ private fun SeasonalHourSummary(state: ClockUiState, ink: Color, mutedInk: Color
             value = SundialFormat.minutes(cycle.dayHourMillis, locale),
             ink = ink,
             mutedInk = mutedInk,
-            accent = SkyPalette.daylightArc,
+            accent = SkyPalette.daylightAccentOn(ground),
         )
         SummaryCell(
             label = stringResource(R.string.night_hour_length),
             value = SundialFormat.minutes(cycle.nightHourMillis, locale),
             ink = ink,
             mutedInk = mutedInk,
-            accent = SkyPalette.nightArc,
+            accent = SkyPalette.nightAccentOn(ground),
         )
         SummaryCell(
             label = stringResource(R.string.sunset),
@@ -335,7 +335,7 @@ private fun ActivityRow(
         Text(
             text = SundialFormat.clock(activity.startMillis, zone, locale) +
                 " – " + SundialFormat.clock(activity.endMillis, zone, locale),
-            color = if (isActive) accent else mutedInk,
+            color = if (isActive) ink else mutedInk,
             fontSize = 13.sp,
             fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
         )
