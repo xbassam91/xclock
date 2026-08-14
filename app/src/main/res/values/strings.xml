@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مِزْولة</string>
+
+    <string name="tab_clock">الساعة</string>
+    <string name="tab_periods">الأوقات</string>
+    <string name="tab_settings">الإعدادات</string>
+
+    <string name="day_hour_ordinal">الساعة %1$d من النهار</string>
+    <string name="night_hour_ordinal">الساعة %1$d من الليل</string>
+    <string name="remaining_until_next">يتبقى %1$s حتى %2$s</string>
+
+    <string name="sunrise">الشروق</string>
+    <string name="sunset">الغروب</string>
+    <string name="day_hour_length">الساعة النهارية</string>
+    <string name="night_hour_length">الساعة الليلية</string>
+
+    <string name="periods_title">أوقات اليوم</string>
+    <string name="periods_subtitle">الساعة النهارية %1$s · الساعة الليلية %2$s</string>
+    <string name="half_day_title">ساعات النهار</string>
+    <string name="half_night_title">ساعات الليل</string>
+    <string name="half_day_range">من الشروق إلى الغروب</string>
+    <string name="half_night_range">من الغروب إلى شروق الغد</string>
+    <string name="half_day_short">نهار</string>
+    <string name="half_night_short">ليل</string>
+    <string name="anchor_badge">بحساب الشمس</string>
+
+    <string name="activity_work">العمل</string>
+    <string name="activity_study">الدراسة</string>
+    <string name="activity_sleep">النوم</string>
+    <string name="activity_range">من %1$s إلى %2$s</string>
+    <string name="activity_span_day">من ساعة %1$s إلى نهاية ساعة %2$s من النهار</string>
+    <string name="activity_span_night">من ساعة %1$s إلى نهاية ساعة %2$s من الليل</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_location">الموقع</string>
+    <string name="use_my_location">موقعي الحالي</string>
+    <string name="locating">جارٍ التحديد…</string>
+    <string name="pick_city">اختيار مدينة</string>
+    <string name="search_city">ابحث عن مدينة</string>
+    <string name="no_city_found">لا توجد نتائج مطابقة</string>
+    <string name="close">إغلاق</string>
+    <string name="location_permission_denied">لم يُسمح للتطبيق بالوصول إلى الموقع. اضغط مرة أخرى للسماح، أو اختر مدينة يدويًا.</string>
+    <string name="location_unavailable">تعذّر الحصول على الموقع الآن. تأكد من تفعيل خدمة الموقع، أو اختر مدينة يدويًا.</string>
+    <string name="location_from_device">الموقع مأخوذ من جهازك.</string>
+
+    <string name="settings_shadow_rule">ضابط العصر</string>
+    <string name="settings_shadow_rule_help">وقت العصر يبدأ حين يصير ظل الشيء مثله (زيادة على ظل الزوال). واختيار «مثليه» هو قول الحنفية.</string>
+
+    <string name="settings_activities">أوقات النشاطات</string>
+    <string name="settings_activities_help">حدّد كل نشاط بساعات الشمس لا بساعات الجدار: «من الساعة ٣ إلى الساعة ٨ من النهار» تبقى صحيحة في الصيف والشتاء، وإن اختلف عدد الدقائق.</string>
+    <string name="notify_on_start">تنبيه البداية</string>
+    <string name="notify_on_end">تنبيه النهاية</string>
+
+    <string name="settings_notifications">التنبيهات</string>
+    <string name="settings_notify_every_period">تنبيه عند كل وقت</string>
+    <string name="settings_notify_every_period_help">إشعار خفيف عند دخول كل وقت من الأربعة والعشرين.</string>
+
+    <string name="settings_appearance">المظهر واللغة</string>
+    <string name="theme_follow_sun">يتبع الشمس</string>
+    <string name="theme_dark">داكن دائمًا</string>
+    <string name="theme_light">فاتح دائمًا</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+    <string name="settings_about">تُحسب الأوقات من موقعك مباشرة بمعادلات الموقع الشمسي، دون اتصال بالإنترنت ودون إرسال موقعك إلى أي جهة.</string>
+
+    <string name="quality_partial_twilight">في هذا الموقع لا يبلغ الليل تمام الظلمة هذه الليلة، فوُزّعت الأوقات التي لا يمكن رصدها توزيعًا متساويًا بين ما قبلها وما بعدها.</string>
+    <string name="quality_polar_day">الشمس لا تغرب في هذا الموقع اليوم، فقُسّم اليوم الشمسي من ظهيرة إلى ظهيرة على أربعة وعشرين قسمًا متساويًا.</string>
+    <string name="quality_polar_night">الشمس لا تشرق في هذا الموقع اليوم، فقُسّم اليوم الشمسي من ظهيرة إلى ظهيرة على أربعة وعشرين قسمًا متساويًا.</string>
+
+    <string name="channel_periods">أوقات اليوم</string>
+    <string name="channel_periods_description">إشعار عند دخول كل وقت من أوقات النهار والليل.</string>
+    <string name="channel_activities">النشاطات</string>
+    <string name="channel_activities_description">إشعار عند بدء وانتهاء أوقات العمل والدراسة والنوم.</string>
+
+    <string name="notification_activity_start_title">حان وقت %1$s</string>
+    <string name="notification_activity_start_body">بدأ الآن وقت %1$s، ويمتد حتى %2$s.</string>
+    <string name="notification_activity_end_title">انتهى وقت %1$s</string>
+    <string name="notification_activity_end_body">انقضى الوقت المخصص لـ%1$s.</string>
+    <string name="notification_period_body">مدته %1$s، وينتهي عند %2$s.</string>
+</resources>
