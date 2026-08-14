@@ -315,12 +315,11 @@ private fun ActivityEditor(
             value = range,
             onValueChange = { range = it },
             onValueChangeFinished = {
-                onChange(
-                    window.copy(
-                        startOrdinal = range.start.roundToInt().coerceIn(1, 12),
-                        endOrdinal = range.endInclusive.roundToInt().coerceIn(1, 12),
-                    ),
-                )
+                // Both ends round independently, so clamp the end up to the start rather than
+                // handing ActivityWindow a backwards range it refuses to construct.
+                val start = range.start.roundToInt().coerceIn(1, 12)
+                val end = range.endInclusive.roundToInt().coerceIn(start, 12)
+                onChange(window.copy(startOrdinal = start, endOrdinal = end))
             },
             valueRange = 1f..12f,
             steps = 10,

@@ -60,9 +60,9 @@ fun PeriodsScreen(
 
     val listState = rememberLazyListState()
     LaunchedEffect(now.period) {
-        // Open on the period the user is actually in, offset a little so the day/night header
-        // above it stays visible.
-        listState.animateScrollToItem((now.period.index - 1).coerceAtLeast(0))
+        // Item 0 is the title, so the period at `index` is item `index + 1`. Scrolling one
+        // short of it leaves the row above on screen for context.
+        listState.animateScrollToItem(now.period.index)
     }
 
     Box(

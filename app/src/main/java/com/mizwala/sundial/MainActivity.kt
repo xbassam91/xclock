@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
@@ -16,16 +17,13 @@ import com.mizwala.sundial.notify.Notifications
 import com.mizwala.sundial.notify.PeriodAlarmScheduler
 import com.mizwala.sundial.ui.ClockViewModel
 import com.mizwala.sundial.ui.MizwalaApp
-import androidx.lifecycle.ViewModelProvider
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
     private lateinit var attachedLanguage: AppLanguage
 
-    private val viewModel: ClockViewModel by lazy {
-        ViewModelProvider(this, ClockViewModel.Factory)[ClockViewModel::class.java]
-    }
+    private val viewModel: ClockViewModel by viewModels { ClockViewModel.Factory }
 
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),

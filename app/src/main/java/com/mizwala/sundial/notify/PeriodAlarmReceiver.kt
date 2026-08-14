@@ -3,7 +3,9 @@ package com.mizwala.sundial.notify
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import com.mizwala.core.engine.ActivityKind
 import com.mizwala.core.engine.ActivityPlanner
+import com.mizwala.core.engine.AlertSchedule
 import com.mizwala.core.engine.SundialCalculator
 import com.mizwala.core.model.SundialFormat
 import com.mizwala.sundial.R
@@ -13,7 +15,6 @@ import com.mizwala.sundial.data.localeFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 
 /** Fires at a period boundary: posts whatever alerts apply, then arms the next alarm. */
 class PeriodAlarmReceiver : BroadcastReceiver() {
@@ -86,18 +87,14 @@ class PeriodAlarmReceiver : BroadcastReceiver() {
     }
 
     /** Alarms can drift by a few seconds, so boundaries are matched with a tolerance. */
-    private fun Long.isAt(other: Long): Boolean = abs(this - other) <= MATCH_TOLERANCE_MILLIS
+    private fun Long.isAt(other: Long): Boolean = AlertSchedule.isSameBoundary(this, other)
 
-    private fun Context.activityName(kind: com.mizwala.core.engine.ActivityKind): String =
+    private fun Context.activityName(kind: ActivityKind): String =
         getString(
             when (kind) {
-                com.mizwala.core.engine.ActivityKind.WORK -> R.string.activity_work
-                com.mizwala.core.engine.ActivityKind.STUDY -> R.string.activity_study
-                com.mizwala.core.engine.ActivityKind.SLEEP -> R.string.activity_sleep
+                ActivityKind.WORK -> R.string.activity_work
+                ActivityKind.STUDY -> R.string.activity_study
+                ActivityKind.SLEEP -> R.string.activity_sleep
             },
         )
-
-    private companion object {
-        const val MATCH_TOLERANCE_MILLIS = 90_000L
-    }
 }
